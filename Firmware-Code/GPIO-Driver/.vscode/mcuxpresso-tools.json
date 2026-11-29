@@ -1,0 +1,15 @@
+{
+  "version": "25.3",
+  "toolchainPath": "${userHome}/.mcuxpressotools/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-freestanding",
+  "sdk": {
+    "version": "25.06.00",
+    "boardId": "frdmmcxc444",
+    "path": "",
+    "deviceId": "MCXC444",
+    "coreId": "core0_MCXC444"
+  }
+}
