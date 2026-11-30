@@ -5,6 +5,7 @@
       "name": "Debug",
       "request": "launch",
       "cwd": "${workspaceFolder}",
+      "svdPath": "${workspaceFolder}/svd/MCXC444.xml",
       "executable": {
         "elf": ""
       },
