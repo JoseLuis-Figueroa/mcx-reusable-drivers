@@ -20,7 +20,7 @@
 #include <stdio.h>
 //#define NDEBUG          /*To disable assert function*/  
 #include <assert.h>
-#include "gpio_cfg.h"     /*For gpio configuration*/
+#include "gpio_config.h"  /*For shared GPIO configuration types*/
 #include "MCXC444.h"      /*For peripheral register definition*/
 
 /*****************************************************************************

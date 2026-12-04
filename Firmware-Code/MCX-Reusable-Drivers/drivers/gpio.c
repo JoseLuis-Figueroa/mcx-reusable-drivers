@@ -79,8 +79,8 @@ static uint32_t volatile * const portDataDirectionRegister[NUMBER_OF_PORTS] =
  * Function: GPIO_init()
 *//**
 *\b Description: 
- * This function is used to initialize the GPIO based on the configuration  
- * table defined in gpio_cfg module.
+ * This function initializes GPIO pins using the configuration table supplied
+ * by the application.
  * 
  * PRE-CONDITION: The GPIO port clock must be enabled in the SIM module. <br>
  * PRE-CONDITION: Configuration table needs to be populated (sizeof > 0) <br>

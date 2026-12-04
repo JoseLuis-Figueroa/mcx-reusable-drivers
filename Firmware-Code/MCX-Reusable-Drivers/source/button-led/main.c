@@ -1,7 +1,7 @@
 /**
  * @file main.c
  * @author Jose Luis Figueroa
- * @brief Implement the GPIO driver. 
+ * @brief Button and LED example using the GPIO driver.
  * @version 0.0
  * @date 2025-21-08
  * @note 
@@ -14,6 +14,7 @@
 *****************************************************************************/
 #include <stdio.h>
 #include "gpio.h"
+#include "gpio_cfg.h"
 #include "MCXC444.h"
 
 int main(void)

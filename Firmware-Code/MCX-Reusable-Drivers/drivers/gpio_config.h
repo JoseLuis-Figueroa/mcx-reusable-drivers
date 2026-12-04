@@ -1,23 +1,15 @@
 /**
- * @file gpio_cfg.h
+ * @file gpio_config.h
  * @author Jose Luis Figueroa
- * @brief This module contains interface definitions for the GPIO driver
- * configuration. This is the header file for the definition of the
- * interface for retrieving the general purpose input/output configuration
- * table.
+ * @brief Shared GPIO configuration types used by the driver.
  * @version 0.0
  * @date 2025-21-08
  * 
  * @copyright Copyright (c) 2025 Jose Luis Figueroa. MIT License.
  * 
 */
-#ifndef GPIO_CFG_H
-#define GPIO_CFG_H
-
-/*****************************************************************************
-* Includes
-*****************************************************************************/
-#include <stdio.h>
+#ifndef GPIO_CONFIG_H
+#define GPIO_CONFIG_H
 
 /*****************************************************************************
 * Preprocessor Constants
@@ -176,18 +168,4 @@ typedef struct
     GPIO_Resistor_t Resistor;    /**< Defines the internal resistor to be configured */
 }GPIO_Config_t;
 
-/*****************************************************************************
-* Function Prototypes
-*****************************************************************************/
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-const GPIO_Config_t * const GPIO_getConfigTable(void);
-size_t GPIO_getConfigTableSize(void);
-
-#ifdef __cplusplus
-} // extern "C"
-#endif
-
-#endif /* GPIO_CFG_H */
+#endif /* GPIO_CONFIG_H */

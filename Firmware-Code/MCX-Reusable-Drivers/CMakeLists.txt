@@ -49,7 +49,7 @@ add_executable(${MCUX_SDK_PROJECT_NAME} "${ProjDirPath}/startup/startup_mcxc444.
 "${ProjDirPath}/CMSIS/m-profile/armv7m_mpu.h"
 "${ProjDirPath}/source/semihost_hardfault.c"
 "${ProjDirPath}/source/mtb.c"
-"${ProjDirPath}/source/main.c"
+"${ProjDirPath}/source/button-led/main.c"
 "${ProjDirPath}/device/system_MCXC444.h"
 "${ProjDirPath}/device/system_MCXC444.c"
 "${ProjDirPath}/device/fsl_device_registers.h"
@@ -91,8 +91,9 @@ add_executable(${MCUX_SDK_PROJECT_NAME} "${ProjDirPath}/startup/startup_mcxc444.
 "${ProjDirPath}/device/periph2/PERI_DAC.h"
 "${ProjDirPath}/device/periph2/PERI_CMP.h"
 "${ProjDirPath}/device/periph2/PERI_ADC.h"
-"${ProjDirPath}/drivers/gpio_cfg.h"
-"${ProjDirPath}/drivers/gpio_cfg.c"
+"${ProjDirPath}/drivers/gpio_config.h"
+"${ProjDirPath}/source/button-led/gpio_cfg.h"
+"${ProjDirPath}/source/button-led/gpio_cfg.c"
 "${ProjDirPath}/drivers/gpio.h"
 "${ProjDirPath}/drivers/gpio.c"
 )
@@ -120,6 +121,7 @@ set(c_include_directories "${ProjDirPath}/CMSIS"
 "${ProjDirPath}/device"
 "${ProjDirPath}/device/periph2"
 "${ProjDirPath}/drivers"
+"${ProjDirPath}/source/button-led"
 "${ProjDirPath}/source"
 )
 

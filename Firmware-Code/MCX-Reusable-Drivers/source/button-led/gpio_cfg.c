@@ -1,10 +1,7 @@
 /**
  * @file gpio_cfg.c
  * @author Jose Luis Figueroa
- * @brief This module contains the implementation for the general purpose
- * input/output configuration table. This is the source file for the 
- * definition of the interface for retrieving the general purpose input/output
- * configuration table.
+ * @brief Button and LED example GPIO configuration table.
  * @version 0.0
  * @date 2025-25-08
  * 
