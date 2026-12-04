@@ -67,6 +67,6 @@ set(CMAKE_EXE_LINKER_FLAGS_DEBUG " \
     --cref \
     -mcpu=cortex-m0plus \
     -mthumb \
-    -T\"${ProjDirPath}/GPIO-Driver_Debug.ld\" \
+    -T\"${ProjDirPath}/MCX-Reusable-Drivers_Debug.ld\" \
     -L\"${ProjDirPath}/linkerScripts/Debug\" \
 ")

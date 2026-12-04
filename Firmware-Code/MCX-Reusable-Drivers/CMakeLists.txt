@@ -35,8 +35,8 @@ SET(LIBRARY_OUTPUT_PATH ${ProjDirPath}/${CMAKE_BUILD_TYPE})
 
 set(CMAKE_USER_MAKE_RULES_OVERRIDE "user_override.cmake")
 
-project(GPIO-Driver)
-set(MCUX_SDK_PROJECT_NAME GPIO-Driver)
+project(MCX-Reusable-Drivers)
+set(MCUX_SDK_PROJECT_NAME MCX-Reusable-Drivers)
 
 include(${ProjDirPath}/flags.cmake)
 

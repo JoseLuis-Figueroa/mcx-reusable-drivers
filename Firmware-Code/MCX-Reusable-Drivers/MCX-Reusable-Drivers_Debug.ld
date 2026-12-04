@@ -9,8 +9,8 @@
  * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Nov 27, 2026, 2:57:00 PM
  */
 
-INCLUDE "GPIO-Driver_Debug_library.ld"
-INCLUDE "GPIO-Driver_Debug_memory.ld"
+INCLUDE "MCX-Reusable-Drivers_Debug_library.ld"
+INCLUDE "MCX-Reusable-Drivers_Debug_memory.ld"
 
 ENTRY(ResetISR)
 

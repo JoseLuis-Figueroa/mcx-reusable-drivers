@@ -19,7 +19,7 @@
 					<folderInfo id="com.crt.advproject.config.exe.debug.378597301." name="/" resourcePath="">
 						<toolChain id="com.crt.advproject.toolchain.exe.debug.1724059590" name="NXP MCU Tools" superClass="com.crt.advproject.toolchain.exe.debug">
 							<targetPlatform binaryParser="org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="com.crt.advproject.platform.exe.debug.1056603359" name="ARM-based MCU (Debug)" superClass="com.crt.advproject.platform.exe.debug"/>
-							<builder buildPath="${workspace_loc:/GPIO-Driver}/Debug" id="com.crt.advproject.builder.exe.debug.1793280842" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" superClass="com.crt.advproject.builder.exe.debug"/>
+							<builder buildPath="${workspace_loc:/MCX-Reusable-Drivers}/Debug" id="com.crt.advproject.builder.exe.debug.1793280842" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" superClass="com.crt.advproject.builder.exe.debug"/>
 							<tool id="com.crt.advproject.cpp.exe.debug.1480210539" name="MCU C++ Compiler" superClass="com.crt.advproject.cpp.exe.debug">
 								<option id="com.crt.advproject.cpp.hdrlib.140841810" name="Library headers" superClass="com.crt.advproject.cpp.hdrlib" useByScannerDiscovery="false"/>
 								<option id="com.crt.advproject.cpp.fpu.1216187207" name="Floating point" superClass="com.crt.advproject.cpp.fpu" useByScannerDiscovery="true" value="com.crt.advproject.cpp.fpu.none" valueType="enumerated"/>
@@ -287,7 +287,7 @@
 								<option id="com.crt.advproject.link.gcc.lto.1313129015" name="Enable Link-time optimization (-flto)" superClass="com.crt.advproject.link.gcc.lto"/>
 								<option id="com.crt.advproject.link.gcc.lto.optmization.level.671041256" name="Link-time optimization level" superClass="com.crt.advproject.link.gcc.lto.optmization.level"/>
 								<option id="com.crt.advproject.link.manage.1260346438" name="Manage linker script" superClass="com.crt.advproject.link.manage" value="true" valueType="boolean"/>
-								<option id="com.crt.advproject.link.script.1503675392" name="Linker script" superClass="com.crt.advproject.link.script" value="GPIO-Driver_Debug.ld" valueType="string"/>
+								<option id="com.crt.advproject.link.script.1503675392" name="Linker script" superClass="com.crt.advproject.link.script" value="MCX-Reusable-Drivers_Debug.ld" valueType="string"/>
 								<option id="com.crt.advproject.link.scriptdir.729051036" name="Script path" superClass="com.crt.advproject.link.scriptdir"/>
 								<option id="com.crt.advproject.link.crpenable.205604956" name="Enable automatic placement of Code Read Protection field in image" superClass="com.crt.advproject.link.crpenable"/>
 								<option id="com.crt.advproject.link.flashconfigenable.324364624" name="Enable automatic placement of Flash Configuration field in image" superClass="com.crt.advproject.link.flashconfigenable" value="true" valueType="boolean"/>
@@ -348,7 +348,7 @@
 					<folderInfo id="com.crt.advproject.config.exe.release.597220848." name="/" resourcePath="">
 						<toolChain id="com.crt.advproject.toolchain.exe.release.380178802" name="NXP MCU Tools" superClass="com.crt.advproject.toolchain.exe.release">
 							<targetPlatform binaryParser="org.eclipse.cdt.core.ELF;org.eclipse.cdt.core.GNU_ELF" id="com.crt.advproject.platform.exe.release.1942114305" name="ARM-based MCU (Release)" superClass="com.crt.advproject.platform.exe.release"/>
-							<builder buildPath="${workspace_loc:/GPIO-Driver}/Release" id="com.crt.advproject.builder.exe.release.568068939" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" superClass="com.crt.advproject.builder.exe.release"/>
+							<builder buildPath="${workspace_loc:/MCX-Reusable-Drivers}/Release" id="com.crt.advproject.builder.exe.release.568068939" keepEnvironmentInBuildfile="false" managedBuildOn="true" name="Gnu Make Builder" superClass="com.crt.advproject.builder.exe.release"/>
 							<tool id="com.crt.advproject.cpp.exe.release.1454802195" name="MCU C++ Compiler" superClass="com.crt.advproject.cpp.exe.release">
 								<option id="com.crt.advproject.cpp.arch.1612102115" name="Architecture" superClass="com.crt.advproject.cpp.arch" useByScannerDiscovery="true" value="com.crt.advproject.cpp.target.cm0plus" valueType="enumerated"/>
 								<option id="com.crt.advproject.cpp.misc.dialect.2111629525" name="Language standard" superClass="com.crt.advproject.cpp.misc.dialect" useByScannerDiscovery="true"/>
@@ -606,7 +606,7 @@
 								<option id="com.crt.advproject.link.gcc.lto.optmization.level.122687937" name="Link-time optimization level" superClass="com.crt.advproject.link.gcc.lto.optmization.level"/>
 								<option id="com.crt.advproject.link.fpu.544477578" name="Floating point" superClass="com.crt.advproject.link.fpu"/>
 								<option id="com.crt.advproject.link.manage.562653586" name="Manage linker script" superClass="com.crt.advproject.link.manage" value="true" valueType="boolean"/>
-								<option id="com.crt.advproject.link.script.493891268" name="Linker script" superClass="com.crt.advproject.link.script" value="GPIO-Driver_Release.ld" valueType="string"/>
+								<option id="com.crt.advproject.link.script.493891268" name="Linker script" superClass="com.crt.advproject.link.script" value="MCX-Reusable-Drivers_Release.ld" valueType="string"/>
 								<option id="com.crt.advproject.link.scriptdir.146196782" name="Script path" superClass="com.crt.advproject.link.scriptdir"/>
 								<option id="com.crt.advproject.link.crpenable.1171358839" name="Enable automatic placement of Code Read Protection field in image" superClass="com.crt.advproject.link.crpenable"/>
 								<option id="com.crt.advproject.link.flashconfigenable.1055291449" name="Enable automatic placement of Flash Configuration field in image" superClass="com.crt.advproject.link.flashconfigenable" value="true" valueType="boolean"/>
@@ -652,7 +652,7 @@
 		</cconfiguration>
 	</storageModule>
 	<storageModule moduleId="cdtBuildSystem" version="4.0.0">
-		<project id="GPIO-Driver.null.37690674" name="GPIO-Driver" projectType="com.crt.advproject.projecttype.exe"/>
+		<project id="MCX-Reusable-Drivers.null.37690674" name="MCX-Reusable-Drivers" projectType="com.crt.advproject.projecttype.exe"/>
 	</storageModule>
 	<storageModule moduleId="scannerConfiguration">
 		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
