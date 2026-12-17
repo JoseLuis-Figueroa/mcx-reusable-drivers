@@ -146,3 +146,8 @@ set(link_directories "")
 set(link_libraries "")
 add_mcx_application(MCX-Reusable-Drivers button-led)
 add_mcx_application(button-led-exti button-led-exti)
+
+target_sources(button-led-exti PRIVATE
+    "${ProjDirPath}/drivers/gpio_irq.c"
+    "${ProjDirPath}/source/button-led-exti/gpio_irq_cfg.c"
+)

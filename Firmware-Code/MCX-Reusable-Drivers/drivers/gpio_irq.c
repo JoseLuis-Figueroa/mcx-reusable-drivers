@@ -130,9 +130,8 @@ void GPIO_irqInit(const GPIO_IrqConfig_t * const ConfigTable, size_t size)
  */
 static void GPIO_irqDispatchPort(GPIO_Port_t port)
 {
-    uint32_t pin;
 
-    for (pin = 0U; pin < PORT_PCR_COUNT; ++pin)
+    for (uint32_t pin = 0U; pin < PORT_PCR_COUNT; ++pin)
     {
         uint32_t pinMask = 1UL << pin;
 
