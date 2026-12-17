@@ -40,7 +40,8 @@ set(MCUX_SDK_PROJECT_NAME MCX-Reusable-Drivers)
 
 include(${ProjDirPath}/flags.cmake)
 
-add_executable(${MCUX_SDK_PROJECT_NAME} "${ProjDirPath}/startup/startup_mcxc444.c"
+set(MCX_COMMON_SOURCES
+"${ProjDirPath}/startup/startup_mcxc444.c"
 "${ProjDirPath}/CMSIS/core_cm0plus.h"
 "${ProjDirPath}/CMSIS/cmsis_version.h"
 "${ProjDirPath}/CMSIS/cmsis_gcc.h"
@@ -49,7 +50,6 @@ add_executable(${MCUX_SDK_PROJECT_NAME} "${ProjDirPath}/startup/startup_mcxc444.
 "${ProjDirPath}/CMSIS/m-profile/armv7m_mpu.h"
 "${ProjDirPath}/source/semihost_hardfault.c"
 "${ProjDirPath}/source/mtb.c"
-"${ProjDirPath}/source/button-led/main.c"
 "${ProjDirPath}/device/system_MCXC444.h"
 "${ProjDirPath}/device/system_MCXC444.c"
 "${ProjDirPath}/device/fsl_device_registers.h"
@@ -92,63 +92,62 @@ add_executable(${MCUX_SDK_PROJECT_NAME} "${ProjDirPath}/startup/startup_mcxc444.
 "${ProjDirPath}/device/periph2/PERI_CMP.h"
 "${ProjDirPath}/device/periph2/PERI_ADC.h"
 "${ProjDirPath}/drivers/gpio_config.h"
-"${ProjDirPath}/source/button-led/gpio_cfg.h"
-"${ProjDirPath}/source/button-led/gpio_cfg.c"
 "${ProjDirPath}/drivers/gpio.h"
 "${ProjDirPath}/drivers/gpio.c"
 )
 
-if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-	set_target_properties(${MCUX_SDK_PROJECT_NAME} PROPERTIES SUFFIX ".axf")
-endif()
-
-if(${LIBRARY_TYPE} STREQUAL "REDLIB")
-    target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE $ENV{ARMGCC_DIR}/redlib/include)
-endif()
-
-set(asm_include_directories "${ProjDirPath}/CMSIS"
-"${ProjDirPath}/CMSIS/m-profile"
-"${ProjDirPath}/device"
-"${ProjDirPath}/device/periph2"
-"${ProjDirPath}/drivers"
-"${ProjDirPath}/source"
+set(MCX_COMMON_INCLUDE_DIRS
+    "${ProjDirPath}/CMSIS"
+    "${ProjDirPath}/CMSIS/m-profile"
+    "${ProjDirPath}/device"
+    "${ProjDirPath}/device/periph2"
+    "${ProjDirPath}/drivers"
+    "${ProjDirPath}/source"
 )
 
-target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:ASM>:${asm_include_directories}>)
+function(add_mcx_application APP_TARGET APP_DIRECTORY)
+    add_executable(${APP_TARGET}
+        ${MCX_COMMON_SOURCES}
+        "${ProjDirPath}/source/${APP_DIRECTORY}/main.c"
+        "${ProjDirPath}/source/${APP_DIRECTORY}/gpio_cfg.h"
+        "${ProjDirPath}/source/${APP_DIRECTORY}/gpio_cfg.c"
+    )
 
-set(c_include_directories "${ProjDirPath}/CMSIS"
-"${ProjDirPath}/CMSIS/m-profile"
-"${ProjDirPath}/device"
-"${ProjDirPath}/device/periph2"
-"${ProjDirPath}/drivers"
-"${ProjDirPath}/source/button-led"
-"${ProjDirPath}/source"
-)
+    target_include_directories(${APP_TARGET} PRIVATE
+        ${MCX_COMMON_INCLUDE_DIRS}
+        "${ProjDirPath}/source/${APP_DIRECTORY}"
+    )
 
-target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:C>:${c_include_directories}>)
+    if(${LIBRARY_TYPE} STREQUAL "REDLIB")
+        target_include_directories(${APP_TARGET} PRIVATE $ENV{ARMGCC_DIR}/redlib/include)
+    endif()
 
-set(cpp_include_directories "")
+    target_link_directories(${APP_TARGET} PRIVATE ${link_directories})
+    target_link_libraries(${APP_TARGET} PRIVATE -Wl,--start-group)
+    target_link_libraries(${APP_TARGET} PRIVATE ${TARGET_LINK_SYSTEM_LIBRARIES} ${link_libraries})
+    target_link_libraries(${APP_TARGET} PRIVATE -Wl,--end-group)
 
-target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${cpp_include_directories}>)
+    if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+        set_target_properties(${APP_TARGET} PROPERTIES
+            SUFFIX ".axf"
+            LINK_FLAGS "-Wl,-Map=${APP_TARGET}.map"
+        )
 
-set(include_files "")
-
-target_precompile_headers(${MCUX_SDK_PROJECT_NAME} PRIVATE ${include_files})
+        add_custom_command(
+            TARGET ${APP_TARGET}
+            POST_BUILD
+            COMMAND "$ENV{ARMGCC_DIR}/bin/arm-none-eabi-size" "$<TARGET_FILE:${APP_TARGET}>"
+            VERBATIM
+        )
+    endif()
+endfunction()
 
 set(link_directories "")
-
 set(link_libraries "")
+add_mcx_application(MCX-Reusable-Drivers button-led)
+add_mcx_application(button-led-exti button-led-exti)
 
-target_link_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE ${link_directories})
-target_link_libraries(${MCUX_SDK_PROJECT_NAME} PRIVATE -Wl,--start-group)
-target_link_libraries(${MCUX_SDK_PROJECT_NAME} PRIVATE ${TARGET_LINK_SYSTEM_LIBRARIES} ${link_libraries})
-target_link_libraries(${MCUX_SDK_PROJECT_NAME} PRIVATE -Wl,--end-group)
-
-if(${CMAKE_BUILD_TYPE} STREQUAL "Debug")
-	add_custom_command(
-		TARGET ${MCUX_SDK_PROJECT_NAME}
-		POST_BUILD
-		COMMAND $ENV{ARMGCC_DIR}/bin/arm-none-eabi-size "$<TARGET_FILE_NAME:${MCUX_SDK_PROJECT_NAME}>" || true
-	)
-endif()
-
+target_sources(button-led-exti PRIVATE
+    "${ProjDirPath}/drivers/gpio_irq.c"
+    "${ProjDirPath}/source/button-led-exti/gpio_irq_cfg.c"
+)

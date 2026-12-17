@@ -56,8 +56,6 @@ set(CMAKE_EXE_LINKER_FLAGS_DEBUG " \
     ${SPECS} \
     -nostdlib \
     -Xlinker \
-    -Map=output.map \
-    -Xlinker \
     --gc-sections \
     -Xlinker \
     -print-memory-usage \

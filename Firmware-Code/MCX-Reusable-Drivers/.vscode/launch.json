@@ -2,12 +2,39 @@
   "configurations": [
     {
       "type": "mcuxpresso-debug",
-      "name": "Debug",
+      "name": "Debug button-led",
       "request": "launch",
       "cwd": "${workspaceFolder}",
       "svdPath": "${workspaceFolder}/svd/MCXC444.xml",
       "executable": {
-        "elf": ""
+        "elf": "${workspaceFolder}/Debug/MCX-Reusable-Drivers.axf"
+      },
+      "stopAtSymbol": "main",
+      "probeSerialNumber": "",
+      "isAttach": false,
+      "skipBuildBeforeDebug": false,
+      "gdbInitCommands": [
+        "set remotetimeout 600",
+        "set debug-file-directory",
+        "set non-stop off"
+      ],
+      "gdbServerConfigs": {
+        "linkserver": {
+          "device": "MCXC444:FRDM-MCXC444"
+        },
+        "segger": {},
+        "pemicro": {}
+      },
+      "showDevDebugOutput": "none"
+    },
+    {
+      "type": "mcuxpresso-debug",
+      "name": "Debug button-led-exti",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "svdPath": "${workspaceFolder}/svd/MCXC444.xml",
+      "executable": {
+        "elf": "${workspaceFolder}/Debug/button-led-exti.axf"
       },
       "stopAtSymbol": "main",
       "probeSerialNumber": "",
