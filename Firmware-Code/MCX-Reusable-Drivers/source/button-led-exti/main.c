@@ -19,8 +19,9 @@
 
 int main(void)
 {
-    /* Enable clock access to GPIOB, GPIOD and GPIOE*/
+    /* Enable clock access to GPIOB, GPIOC, GPIOD and GPIOE*/
     SIM->SCGC5 |= SIM_SCGC5_PORTB(1);
+    SIM->SCGC5 |= SIM_SCGC5_PORTC(1);
     SIM->SCGC5 |= SIM_SCGC5_PORTD(1);
     SIM->SCGC5 |= SIM_SCGC5_PORTE(1);
 
